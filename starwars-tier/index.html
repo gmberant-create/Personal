@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Ranking de los Cineorugas: Star Wars Edition</title>
-<meta name="claude:search" content="Ranking de los Cineorugas, Star Wars Edition: tier list de películas y series live action de Star Wars. Cada persona coloca los posters en Top, Chida, Maso, Mala o Mierda, comparte su ranking en imagen. Encabezado verde azulado con ocho orugas de colores con lentes que comparten una hookah sobre hongos rojos, y filas de colores con posters. También: tier maker, ranking de La guerra de las galaxias.">
+<meta name="claude:search" content="Ranking de los Cineorugas, Star Wars Edition: tier list de películas y series de Star Wars, live action y animadas. Cada persona coloca los posters en Top, Chida, Maso, Mala o Mierda, comparte su ranking en imagen. Encabezado verde azulado con ocho orugas de colores con lentes que comparten una hookah sobre hongos rojos, y filas de colores con posters. También: tier maker, ranking de La guerra de las galaxias.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&display=swap">
 <style>
@@ -81,7 +81,7 @@ dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10p
 <dialog id="dlg"><div id="dbody"></div><button id="dx">Cerrar</button></dialog>
 <script src="catalog.js"></script>
 <script>{
-const T=['Top','Chida','Maso','Mala','Mierda'],G={o:'Trilogía original',p:'Precuelas',s:'Secuelas',h:'Otras películas',v:'Series',t:'Especiales de TV'};
+const T=['Top','Chida','Maso','Mala','Mierda'],G={o:'Trilogía original',p:'Precuelas',s:'Secuelas',h:'Otras películas',v:'Series',t:'Especiales de TV',a:'Animadas'};
 const $=i=>document.getElementById(i),by=Object.fromEntries(CATALOG.map(c=>[c.id,c])),KEY='starwars-tier-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let S={name:'',t:[[],[],[],[],[]],no:[],friends:[],f:Object.keys(G)},sel=null,tab='mine',viewed=null,past=[];
