@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Ranking de Marvel</title>
+<meta name="claude:search" content="Tier list de películas y series de Marvel. Cada persona coloca los posters en Élite, Good, Mid, Bad o Trash, copia un link con su ranking y lo compara con el de sus amigos. Tablero de filas de colores de tinta de cómic con posters. También: tier maker, ranking del UCM.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#f6f6f6);--row:light-dark(#efefef,#262626);--mute:light-dark(#555,#b5b5b5);--red:#d9161f;--w:clamp(62px,8.6vw,96px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:210px}
+header{background:var(--red);color:#fff;padding:20px 0 0}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+h1,h2,.lab{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:26px;margin:28px 0 10px}
+header p{margin:6px 0 14px;max-width:60ch}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:4px;padding:0 14px;background:var(--row);font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #0a84d6;outline-offset:2px}
+input{min-height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:0 12px;width:100%}
+nav{display:flex;gap:4px}
+nav button{background:#a80d15;color:#fff;border-radius:4px 4px 0 0}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px}
+.bar .grow{flex:1 1 160px}
+.go{background:var(--red);color:#fff}
+.tier{display:grid;grid-template-columns:clamp(74px,12vw,130px) minmax(0,1fr);margin-bottom:6px;background:var(--row)}
+.lab{display:grid;place-content:center;text-align:center;font-size:clamp(21px,3.4vw,34px);padding:6px;border-radius:0;min-height:calc(var(--w)*1.5 + 12px)}
+.lab small{font:500 14px Barlow,sans-serif}
+.t0{background:#ffdf00;color:#111}.t1{background:#19b5ea;color:#111}.t2{background:#c9c9c9;color:#111}.t3{background:#e3127e;color:#fff}.t4{background:#111;color:#fff;box-shadow:inset 0 0 0 1px #666}
+.set{display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-content:flex-start}
+.over{outline:3px solid var(--red);outline-offset:-3px}
+.c{position:relative;width:var(--w);aspect-ratio:2/3;min-height:0;padding:0;border-radius:3px;overflow:hidden;background:#3a3a3a;color:#fff;flex:none}
+.c span{position:absolute;inset:0;padding:6px 4px;font-size:13px;line-height:1.1;display:grid;place-content:center;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c.on{outline:4px solid var(--red);outline-offset:1px;z-index:1}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#pick{position:fixed;inset:auto 0 0;background:var(--bg);border-top:4px solid var(--red);padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:5}
+#pick .top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+#pick .top b{flex:1;line-height:1.15}#pick .top b small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+#pick .c{width:44px}#pick .c span{display:none}
+#five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#five button{padding:0}
+.acts{display:flex;gap:6px;margin-top:6px}.acts button{flex:1;padding:0 6px;font-size:15px}
+.mute{color:var(--mute)}
+#msg{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:4px;z-index:20;font-weight:700;width:max-content;max-width:92vw}
+dialog{border:0;border-radius:6px;background:var(--bg);color:var(--ink);padding:18px;width:min(720px,94vw);max-height:90vh}
+dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10px 0}
+.fr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--row)}.fr b{flex:1;overflow-wrap:anywhere}
+.dis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.dis>div{display:flex;gap:12px}.dis p{margin:4px 0 0;font-size:15px}
+</style></head><body>
+<header><div class="in"><h1 id="h">Ranking de Marvel</h1><p id="sub">Toca un poster y elige su categoría, o arrástralo. Todo se guarda solo en este navegador.</p>
+<nav><button id="tabMine">Mi ranking</button><button id="tabGroup">Amigos</button><button id="tabView" hidden></button></nav></div></header>
+<main class="in">
+<section id="mine">
+<div class="bar"><input id="name" class="grow" maxlength="24" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off"><button id="share" class="go">Copiar mi link</button><button id="pic">Imagen</button><button id="undo">Deshacer</button><button id="reset">Vaciar</button></div>
+<div id="board"></div>
+<h2 id="left"></h2>
+<div class="bar chips" id="chips"></div>
+<input id="q" type="search" placeholder="Buscar título" aria-label="Buscar título">
+<div class="set" id="tray" style="padding-inline:0"></div>
+<h2 id="noH">No la vi</h2><div class="set" id="no" style="padding-inline:0"></div>
+</section>
+<section id="group" hidden>
+<div class="bar"><input id="code" class="grow" placeholder="Pega el link de un amigo" aria-label="Link o código de un amigo" autocomplete="off"><button id="add" class="go">Agregar</button></div>
+<div id="friends"></div><div id="gout"></div>
+</section>
+<section id="view" hidden><div class="bar"><button id="vAdd" class="go">Agregar a mis amigos</button><button id="vMine">Hacer mi ranking</button></div><div id="vboard"></div></section>
+</main>
+<div id="pick" hidden><div class="in"><div class="top"><span id="pp"></span><b id="pt"></b><button id="px" aria-label="Cerrar">Cerrar</button></div><div id="five"></div><div class="acts"><button id="mvL">← Subir</button><button id="mvR">Bajar →</button><button id="pno">No la vi</button><button id="skip">Saltar</button><button id="out">Quitar</button></div></div></div>
+<div id="msg" role="status" hidden></div>
+<dialog id="dlg"><div id="dbody"></div><button id="dx">Cerrar</button></dialog>
+<script src="catalog.js"></script>
+<script>{
+const URL_BASE='https://claude.ai/artifact/PKGaA9YfHyJLYqKt8DwQAp';
+const T=['Élite','Good','Mid','Bad','Trash'],G={u:'Películas UCM',d:'Series UCM',x:'X-Men y Fox',s:'Spider-Man y Sony',o:'Otras películas',t:'Otras series'};
+const $=i=>document.getElementById(i),by=Object.fromEntries(CATALOG.map(c=>[c.id,c])),KEY='marvel-tier-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let S={name:'',t:[[],[],[],[],[]],no:[],friends:[],f:Object.keys(G)},sel=null,tab='mine',viewed=null,past=[];
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.t)S={...S,...o}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+// Código compartido: base 62 de una secuencia; 0 = pasar a la categoría siguiente, k = k-ésimo título restante.
+const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+function encode(t,name){const n=CATALOG.length,rest=CATALOG.map(c=>c.id),d=[];
+ t.forEach((l,i)=>{for(const id of l){const k=rest.indexOf(id);d.push([k+1,rest.length+1]);rest.splice(k,1)}if(i<4)d.push([0,rest.length+1])});
+ d.push([0,rest.length+1]);
+ let v=0n;for(const [x,r] of d.reverse())v=v*BigInt(r)+BigInt(x);
+ let s='';do{s=A[Number(v%62n)]+s;v/=62n}while(v);
+ const nm=name.normalize('NFD').replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/ +/g,'-');
+ return 'r-'+n.toString(36).padStart(2,'0')+s+(nm?'-'+nm:'')}
+function decode(txt){const m=/(?:^|#|\s)r-([0-9a-z]{2})([0-9A-Za-z]{1,400})(?:-([0-9A-Za-z-]{1,40}))?(?=\s|$)/.exec(String(txt).trim());if(!m)return null;
+ const n=parseInt(m[1],36);if(!n||n>CATALOG.length)return null;
+ let v=0n;for(const c of m[2])v=v*62n+BigInt(A.indexOf(c));
+ const rest=CATALOG.slice(0,n).map(c=>c.id),t=[[],[],[],[],[]];let i=0;
+ while(i<5){const r=BigInt(rest.length+1),x=Number(v%r);v/=r;if(x)t[i].push(rest.splice(x-1,1)[0]);else i++}
+ if(v)return null;
+ return{t,name:(m[3]||'Sin nombre').replace(/-/g,' '),code:m[0].trim().replace('#','')}}
+
+const say=m=>{$('msg').textContent=m;$('msg').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').hidden=true,2600)};
+const card=(id,tag='button')=>{const c=by[id];return `<${tag} class="c${sel===id&&tag==='button'?' on':''}" ${tag==='button'?`data-id="${id}" draggable="true" aria-label="${esc(c.title)}, ${c.year}"`:''} title="${esc(c.title)} (${c.year})"><span>${esc(c.title)}</span><img src="p/${id}.jpg" alt="" loading="lazy" draggable="false" onerror="this.remove()"></${tag}>`};
+const board=(t,tag)=>T.map((n,i)=>`<div class="tier" ${tag?'':`data-t="${i}"`}><div class="lab t${i}">${n}<small>${t[i].length}</small></div><div class="set">${t[i].map(id=>card(id,tag)).join('')}</div></div>`).join('');
+const where=id=>S.t.findIndex(l=>l.includes(id));
+const pending=()=>CATALOG.filter(c=>where(c.id)<0&&!S.no.includes(c.id));
+const shown=()=>{const q=$('q').value.trim().toLowerCase();return pending().filter(c=>S.f.includes(c.g)&&c.title.toLowerCase().includes(q))};
+function draw(){
+ for(const [k,b] of [['mine','tabMine'],['group','tabGroup'],['view','tabView']]){$(k).hidden=tab!==k;$(b).setAttribute('aria-pressed',tab===k)}
+ $('tabView').hidden=!viewed;if(viewed)$('tabView').textContent=viewed.name;
+ if(tab==='mine'){
+  $('board').innerHTML=board(S.t);const p=shown(),all=pending().length;
+  $('left').textContent=all?`Faltan ${all} de ${CATALOG.length}`:'Ya ordenaste todo';
+  $('chips').innerHTML=Object.entries(G).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f.includes(k)}">${v}</button>`).join('');
+  $('tray').innerHTML=p.map(c=>card(c.id)).join('')||'<p class="mute">No hay títulos pendientes con este filtro.</p>';
+  $('noH').hidden=!S.no.length;$('no').innerHTML=S.no.map(id=>card(id)).join('');
+  $('undo').disabled=!past.length;$('share').disabled=$('pic').disabled=$('reset').disabled=!S.t.flat().length}
+ if(tab==='group')group();
+ if(tab==='view'&&viewed)$('vboard').innerHTML=board(viewed.t,'div');
+ $('pick').hidden=!(sel&&tab==='mine');
+ if(sel){const c=by[sel],w=where(sel);$('pp').innerHTML=card(sel,'div');$('pt').innerHTML=`${esc(c.title)}<small>${c.year}${w>=0?' · '+T[w]:''}</small>`;
+  $('mvL').hidden=$('mvR').hidden=w<0;$('skip').hidden=w>=0||S.no.includes(sel);$('pno').hidden=S.no.includes(sel);$('out').hidden=w<0&&!S.no.includes(sel);
+  if(w>=0){const k=S.t[w].indexOf(sel);$('mvL').disabled=!k;$('mvR').disabled=k===S.t[w].length-1}}}
+const mark=()=>{past.push(JSON.stringify([S.t,S.no]));if(past.length>60)past.shift()};
+const next=id=>{const p=shown().map(c=>c.id),k=p.indexOf(id);return p.length>1?p[(k+1)%p.length]:null};
+// to: 0-4 categoría, 'no', o null para pendientes. before: id delante del cual insertar.
+function put(id,to,before,advance){if(!by[id]||before===id)return;const nx=advance&&where(id)<0&&!S.no.includes(id)?next(id):null;mark();
+ S.t=S.t.map(l=>l.filter(x=>x!==id));S.no=S.no.filter(x=>x!==id);
+ if(to==='no')S.no.push(id);else if(to!==null){const l=S.t[to],k=before?l.indexOf(before):-1;k<0?l.push(id):l.splice(k,0,id)}
+ sel=nx;save();draw()}
+function shift(d){const l=S.t[where(sel)],k=l.indexOf(sel);if(l[k+d]===undefined)return;mark();[l[k],l[k+d]]=[l[k+d],l[k]];save();draw()}
+
+function group(){
+ const F=S.friends.map(c=>decode(c)).filter(Boolean),me=S.t.flat().length?[{name:S.name||'Yo',t:S.t}]:[],P=[...me,...F];
+ $('friends').innerHTML=F.map(f=>`<div class="fr"><b>${esc(f.name)}</b><button data-see="${esc(f.code)}">Ver</button><button data-del="${esc(f.code)}">Quitar</button></div>`).join('');
+ if(!F.length){$('gout').innerHTML='<h2>Junta los rankings del grupo</h2><p>Pide a cada amigo que ordene los posters y toque «Copiar mi link». Pega aquí cada link y verás el ranking promedio y los títulos en los que menos coinciden.</p>';return}
+ const R=CATALOG.map(c=>({id:c.id,v:P.map(p=>[p.name,p.t.findIndex(l=>l.includes(c.id))]).filter(x=>x[1]>=0)})).filter(r=>r.v.length>1);
+ for(const r of R){const n=r.v.map(x=>x[1]);r.a=n.reduce((a,b)=>a+b)/n.length;r.s=Math.max(...n)-Math.min(...n);r.d=n.reduce((a,b)=>a+(b-r.a)**2,0)/n.length}
+ const t=[[],[],[],[],[]];R.sort((a,b)=>a.a-b.a).forEach(r=>t[Math.round(r.a)].push(r.id));
+ const D=R.filter(r=>r.s>1).sort((a,b)=>b.s-a.s||b.d-a.d).slice(0,6);
+ $('gout').innerHTML=R.length?`<h2>Ranking del grupo</h2><p class="mute">Promedio de ${P.length} personas. Solo cuentan los títulos que ordenaron al menos dos.</p>${board(t,'div')}${D.length?`<h2>Donde menos coinciden</h2><div class="dis">${D.map(r=>`<div>${card(r.id,'div')}<div><b>${esc(by[r.id].title)}</b><p>${r.v.map(x=>`${esc(x[0])}: ${T[x[1]]}`).join('<br>')}</p></div></div>`).join('')}</div>`:''}`:'<p>Todavía no hay títulos que hayan ordenado al menos dos personas.</p>'}
+function addFriend(txt){const r=decode(txt);if(!r)return say('Ese link no tiene un ranking válido');
+ if(S.friends.includes(r.code))say('Ya estaba agregado');
+ else{S.friends=S.friends.filter(c=>r.name==='Sin nombre'||decode(c)?.name!==r.name);S.friends.push(r.code);say('Ranking agregado')}
+ save();$('code').value='';tab='group';draw()}
+const modal=h=>{$('dbody').innerHTML=h;$('dlg').showModal()};
+
+async function picture(){const W=1200,L=170,w=94,h=141,g=6,per=Math.floor((W-L-g)/(w+g)),rows=S.t.map(l=>Math.max(1,Math.ceil(l.length/per))*(h+g)+g);
+ const load=id=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`p/${id}.jpg`});
+ const im=Object.fromEntries(await Promise.all(S.t.flat().map(async id=>[id,await load(id)])));await document.fonts.ready;
+ const paint=pics=>{const c=document.createElement('canvas');c.width=W;c.height=110+rows.reduce((a,b)=>a+b+6,0);const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#d9161f';x.fillRect(0,0,W,104);x.fillStyle='#fff';x.font='52px Anton,Impact';x.textBaseline='middle';x.fillText('Ranking de Marvel'+(S.name?' de '+S.name:''),24,54,W-48);
+  let y=110;S.t.forEach((l,i)=>{x.fillStyle='#efefef';x.fillRect(0,y,W,rows[i]);x.fillStyle=['#ffdf00','#19b5ea','#c9c9c9','#e3127e','#111'][i];x.fillRect(0,y,L,rows[i]);x.fillStyle=i>2?'#fff':'#111';x.textAlign='center';x.font='42px Anton,Impact';x.fillText(T[i],L/2,y+rows[i]/2);
+   l.forEach((id,k)=>{const X=L+g+k%per*(w+g),Y=y+g+Math.floor(k/per)*(h+g);x.fillStyle='#3a3a3a';x.fillRect(X,Y,w,h);const p=pics&&im[id];
+    if(p){const s=Math.max(w/p.width,h/p.height),a=w/s,b=h/s;x.drawImage(p,(p.width-a)/2,(p.height-b)/2,a,b,X,Y,w,h)}
+    else{x.fillStyle='#fff';x.font='700 14px Barlow,sans-serif';const ln=[''];for(const o of by[id].title.split(' ')){const z=(ln.at(-1)+' '+o).trim();x.measureText(z).width>w-8&&ln.at(-1)?ln.push(o):ln[ln.length-1]=z}ln.forEach((s,j)=>x.fillText(s,X+w/2,Y+h/2+(j-(ln.length-1)/2)*17,w-6))}});
+   x.textAlign='left';y+=rows[i]+6});return c.toDataURL('image/jpeg',.88)};
+ let u;try{u=paint(true)}catch{u=paint(false)}
+ modal('<b>Tu ranking en imagen</b><p class="mute" style="margin:4px 0">Mantén presionada la imagen, o haz clic derecho, para guardarla.</p><img id="shot" alt="Mi ranking de Marvel">');$('shot').src=u}
+
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.id){sel=sel===d.id?null:d.id;draw()}
+ else if(d.to)put(sel,+d.to,null,true);
+ else if(d.f){S.f=S.f.includes(d.f)?S.f.filter(x=>x!==d.f):[...S.f,d.f];save();draw()}
+ else if(d.see){viewed=decode(d.see);tab='view';draw();scrollTo(0,0)}
+ else if(d.del){S.friends=S.friends.filter(c=>c!==d.del);save();draw()}});
+const on=(i,f)=>$(i).addEventListener('click',f);
+on('tabMine',()=>{tab='mine';draw()});on('tabGroup',()=>{tab='group';draw()});on('tabView',()=>{tab='view';draw()});on('vMine',()=>{tab='mine';draw()});on('vAdd',()=>addFriend(viewed.code));
+on('add',()=>addFriend($('code').value));$('code').addEventListener('keydown',e=>e.key==='Enter'&&addFriend(e.target.value));
+on('px',()=>{sel=null;draw()});on('pno',()=>put(sel,'no',null,true));on('out',()=>put(sel,null));on('skip',()=>{sel=next(sel);draw()});on('mvL',()=>shift(-1));on('mvR',()=>shift(1));
+on('undo',()=>{if(past.length){[S.t,S.no]=JSON.parse(past.pop());sel=null;save();draw()}});
+on('reset',()=>{mark();S.t=[[],[],[],[],[]];S.no=[];sel=null;save();draw();say('Ranking vaciado. Puedes deshacerlo.')});
+on('pic',picture);on('dx',()=>$('dlg').close());
+on('share',async()=>{const link=URL_BASE+(URL_BASE?'#':'')+encode(S.t,S.name);
+ try{await navigator.clipboard.writeText(link);say(S.name?'Link copiado':'Link copiado, sin tu nombre')}catch{modal('<b>Copia tu link</b><p><input id="lk" readonly aria-label="Tu link"></p>');$('lk').value=link;$('lk').select()}});
+$('name').value=S.name;$('name').addEventListener('input',e=>{S.name=e.target.value;save()});$('q').addEventListener('input',draw);
+$('five').innerHTML=T.map((n,i)=>`<button class="t${i}" data-to="${i}">${n}</button>`).join('');
+addEventListener('keydown',e=>{if(!sel||tab!=='mine'||/INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key>='1'&&e.key<='5')put(sel,e.key-1,null,true);else if(e.key==='Escape'){sel=null;draw()}});
+let drag=null;const zone=e=>e.target.closest?.('[data-t],#tray,#no');
+addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-id]');if(c){drag=c.dataset.id;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'}});
+const clr=()=>document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+addEventListener('dragover',e=>{const z=drag&&zone(e);clr();if(z){e.preventDefault();z.classList.add('over')}});
+addEventListener('drop',e=>{const z=drag&&zone(e);if(!z)return;e.preventDefault();const o=e.target.closest('[data-id]');put(drag,z.dataset.t?+z.dataset.t:z.id==='no'?'no':null,z.dataset.t&&o?o.dataset.id:null);drag=null;clr()});
+addEventListener('dragend',()=>{drag=null;clr()});
+addEventListener('claude:export',e=>e.detail.setRows('#tray',pending().map(c=>({'Título':c.title,'Año':c.year}))));
+const fromHash=()=>{const h=location.hash;if(!h.startsWith('#r-'))return;const r=decode(h);if(r){viewed=r;tab='view';draw()}else say('Ese link no tiene un ranking válido')};
+addEventListener('hashchange',fromHash);
+const hot=window.claude?.hot,start=d=>{fromHash();if(d&&d.tab){if(d.v)viewed=decode(d.v);tab=d.tab==='view'&&!viewed?'mine':d.tab;sel=by[d.sel]?d.sel:null;$('q').value=d.q||'';$('code').value=d.code||''}draw()};
+draw();hot?.snapshot?.(()=>({tab,sel,v:viewed?.code,q:$('q').value,code:$('code').value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
