@@ -36,4 +36,4 @@ tales-jedi|Tales of the Jedi|2022|a
 young-jedi|Young Jedi Adventures|2023|a
 tales-empire|Tales of the Empire|2024|a
 tales-underworld|Tales of the Underworld|2025|a
-maul|Maul – Shadow Lord|2026|a`.split('\n').map(l => { const [id, title, year, g] = l.split('|'); return { id, title, year, g } });
+maul|Maul: Shadow Lord|2026|a`.split('\n').map(l => { const [id, title, year, g] = l.split('|'); return { id, title, year, g } });
