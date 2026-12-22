@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Ranking de Marvel de Los Cineorugas</title>
-<meta name="claude:search" content="Ranking de Marvel de Los Cineorugas: tier list de películas y series de Marvel. Cada persona coloca los posters en Top, Buena, Maso, Mala o Mierda, copia un link con su ranking y lo compara con el de sus amigos. Encabezado verde azulado con ocho orugas de colores con lentes que comparten una hookah sobre hongos rojos, y filas de colores con posters. También: tier maker, ranking del UCM.">
+<meta name="claude:search" content="Ranking de Marvel de Los Cineorugas: tier list de películas y series de Marvel. Cada persona coloca los posters en Top, Buena, Maso, Mala o Mierda, comparte su ranking en imagen y lo compara con el de sus amigos. Encabezado verde azulado con ocho orugas de colores con lentes que comparten una hookah sobre hongos rojos, y filas de colores con posters. También: tier maker, ranking del UCM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caprasimo&family=Barlow:wght@400;500;700&display=swap">
 <style>
@@ -19,7 +19,7 @@ header{background:radial-gradient(circle at 78% 45%,#0f6a70,#05343b 62%);color:#
 .ft p{margin:0;padding-bottom:8px}.ft small{display:block;font-size:12px;opacity:.72}
 @media(max-width:640px){.wide{display:none}.tall{display:block;max-width:480px;margin:auto}header{padding-top:8px}
 .ft{gap:2px 12px;padding-top:6px;flex-wrap:nowrap}.ft p{font-size:14px;line-height:1.25;padding-bottom:6px}.ft small{font-size:11px;letter-spacing:-.01em}nav button{padding:0 11px;white-space:nowrap}nav{flex:none}
-.bar.bar{gap:6px;margin:10px 0}#mine>.bar button{padding:0 10px;font-size:15px}#pic{flex:1 0 auto}
+.bar.bar{gap:6px;margin:10px 0}#mine>.bar button{padding:0 10px;font-size:15px}#name{flex-basis:100%}#pic{flex:1 0 auto}
 .tier .lab{min-height:62px}.tier.tier{margin-bottom:4px}}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:4px;padding:0 14px;background:var(--row);font-weight:700;cursor:pointer}
@@ -69,7 +69,7 @@ dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10p
 <nav><button id="tabMine">Mi ranking</button><button id="tabGroup">Amigos</button><button id="tabView" hidden></button></nav></div></div></header>
 <main class="in">
 <section id="mine">
-<div class="bar"><input id="name" class="grow" maxlength="24" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off"><button id="share" class="go">Copiar mi link</button><button id="pic">Compártelo en imagen</button><button id="undo">Deshacer</button><button id="reset">Vaciar</button></div>
+<div class="bar"><input id="name" class="grow" maxlength="24" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off"><button id="pic" class="go">Compártelo en imagen</button><button id="undo">Deshacer</button><button id="reset">Vaciar</button></div>
 <div id="board"></div>
 <h2 id="left"></h2>
 <div class="flt"><h3>Filtra el contenido</h3><p class="mute">Elige qué películas y series quieres ver para ordenar. Toca un grupo para mostrarlo u ocultarlo, o busca por título.</p><div class="bar chips" id="chips"></div>
@@ -78,7 +78,7 @@ dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10p
 <h2 id="noH">No la vi</h2><div class="set" id="no" style="padding-inline:0"></div>
 </section>
 <section id="group" hidden>
-<div class="bar"><input id="code" class="grow" placeholder="Pega el link de un amigo" aria-label="Link o código de un amigo" autocomplete="off"><button id="add" class="go">Agregar</button></div>
+<div class="bar"><input id="code" class="grow" placeholder="Pega el link de un amigo" aria-label="Link o código de un amigo" autocomplete="off"><button id="add" class="go">Agregar</button><button id="share">Copiar mi ranking</button></div>
 <div id="friends"></div><div id="gout"></div>
 </section>
 <section id="view" hidden><div class="bar"><button id="vAdd" class="go">Agregar a mis amigos</button><button id="vMine">Hacer mi ranking</button></div><div id="vboard"></div></section>
@@ -121,14 +121,14 @@ const pending=()=>CATALOG.filter(c=>where(c.id)<0&&!S.no.includes(c.id));
 const shown=()=>{const q=$('q').value.trim().toLowerCase();return pending().filter(c=>S.f.includes(c.g)&&c.title.toLowerCase().includes(q))};
 function draw(){
  for(const [k,b] of [['mine','tabMine'],['group','tabGroup'],['view','tabView']]){$(k).hidden=tab!==k;$(b).setAttribute('aria-pressed',tab===k)}
- $('tabView').hidden=!viewed;if(viewed)$('tabView').textContent=viewed.name;
+ $('tabView').hidden=!viewed;$('share').disabled=!S.t.flat().length;if(viewed)$('tabView').textContent=viewed.name;
  if(tab==='mine'){
   $('board').innerHTML=board(S.t);const p=shown(),all=pending().length;
   $('left').textContent=all?`Faltan ${all} de ${CATALOG.length}`:'Ya ordenaste todo';
   $('chips').innerHTML=Object.entries(G).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f.includes(k)}">${S.f.includes(k)?'✓ ':''}${v}</button>`).join('');
   $('tray').innerHTML=p.map(c=>card(c.id)).join('')||'<p class="mute">No hay títulos pendientes con este filtro.</p>';
   $('noH').hidden=!S.no.length;$('no').innerHTML=S.no.map(id=>card(id)).join('');
-  $('undo').disabled=!past.length;$('share').disabled=$('pic').disabled=$('reset').disabled=!S.t.flat().length}
+  $('undo').disabled=!past.length;$('pic').disabled=$('reset').disabled=!S.t.flat().length}
  if(tab==='group')group();
  if(tab==='view'&&viewed)$('vboard').innerHTML=board(viewed.t,'div');
  $('pick').hidden=!(sel&&tab==='mine');
@@ -147,7 +147,7 @@ function shift(d){const l=S.t[where(sel)],k=l.indexOf(sel);if(l[k+d]===undefined
 function group(){
  const F=S.friends.map(c=>decode(c)).filter(Boolean),me=S.t.flat().length?[{name:S.name||'Yo',t:S.t}]:[],P=[...me,...F];
  $('friends').innerHTML=F.map(f=>`<div class="fr"><b>${esc(f.name)}</b><button data-see="${esc(f.code)}">Ver</button><button data-del="${esc(f.code)}">Quitar</button></div>`).join('');
- if(!F.length){$('gout').innerHTML='<h2>Junta los rankings del grupo</h2><p>Pide a cada amigo que ordene los posters y toque «Copiar mi link». Pega aquí cada link y verás el ranking promedio y los títulos en los que menos coinciden.</p>';return}
+ if(!F.length){$('gout').innerHTML='<h2>Junta los rankings del grupo</h2><p>Pide a cada amigo que ordene los posters y toque «Copiar mi ranking» en esta pestaña. Pega aquí cada link y verás el ranking promedio y los títulos en los que menos coinciden.</p>';return}
  const R=CATALOG.map(c=>({id:c.id,v:P.map(p=>[p.name,p.t.findIndex(l=>l.includes(c.id))]).filter(x=>x[1]>=0)})).filter(r=>r.v.length>1);
  for(const r of R){const n=r.v.map(x=>x[1]);r.a=n.reduce((a,b)=>a+b)/n.length;r.s=Math.max(...n)-Math.min(...n);r.d=n.reduce((a,b)=>a+(b-r.a)**2,0)/n.length}
  const t=[[],[],[],[],[]];R.sort((a,b)=>a.a-b.a).forEach(r=>t[Math.round(r.a)].push(r.id));
