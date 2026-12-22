@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Ranking de Marvel de Los Cineorugas</title>
-<meta name="claude:search" content="Ranking de Marvel de Los Cineorugas: tier list de películas y series de Marvel. Cada persona coloca los posters en Top, Buena, Maso, Mala o Mierda, comparte su ranking en imagen o con un link y lo compara con el de sus amigos. Encabezado verde azulado con ocho orugas de colores con lentes que comparten una hookah sobre hongos rojos, y filas de colores con posters. También: tier maker, ranking del UCM.">
+<meta name="claude:search" content="Ranking de Marvel de Los Cineorugas: tier list de películas y series de Marvel. Cada persona coloca los posters en Top, Chida, Maso, Mala o Mierda, comparte su ranking en imagen o con un link y lo compara con el de sus amigos. Encabezado verde azulado con ocho orugas de colores con lentes que comparten una hookah sobre hongos rojos, y filas de colores con posters. También: tier maker, ranking del UCM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caprasimo&family=Barlow:wght@400;500;700&display=swap">
 <style>
@@ -90,7 +90,7 @@ dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10p
 <script src="catalog.js"></script>
 <script>{
 const URL_BASE='https://claude.ai/artifact/PKGaA9YfHyJLYqKt8DwQAp';
-const T=['Top','Buena','Maso','Mala','Mierda'],G={u:'Películas UCM',d:'Series UCM',x:'X-Men y Fox',s:'Spider-Man y Sony',o:'Otras películas',t:'Otras series'};
+const T=['Top','Chida','Maso','Mala','Mierda'],G={u:'Películas UCM',d:'Series UCM',x:'X-Men y Fox',s:'Spider-Man y Sony',o:'Otras películas',t:'Otras series'};
 const $=i=>document.getElementById(i),by=Object.fromEntries(CATALOG.map(c=>[c.id,c])),KEY='marvel-tier-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let S={name:'',t:[[],[],[],[],[]],no:[],friends:[],f:Object.keys(G)},sel=null,tab='mine',viewed=null,past=[];
