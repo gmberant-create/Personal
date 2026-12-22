@@ -1,31 +1,30 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Ranking de Marvel de Los Cineorugas</title>
-<meta name="claude:search" content="Ranking de Marvel de Los Cineorugas: tier list de películas y series de Marvel. Cada persona coloca los posters en Élite, Good, Mid, Bad o Trash, copia un link con su ranking y lo compara con el de sus amigos. Encabezado rojo de cómic con una oruga con lentes 3D y filas de colores con posters. También: tier maker, ranking del UCM.">
+<meta name="claude:search" content="Ranking de Marvel de Los Cineorugas: tier list de películas y series de Marvel. Cada persona coloca los posters en Top, Buena, Maso, Mala o Mierda, copia un link con su ranking y lo compara con el de sus amigos. Encabezado verde azulado con una oruga azul con lentes 3D que fuma hookah sobre un hongo rojo, y filas de colores con posters. También: tier maker, ranking del UCM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Barlow:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#f6f6f6);--row:light-dark(#efefef,#262626);--mute:light-dark(#555,#b5b5b5);--red:#d9161f;--w:clamp(62px,8.6vw,96px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:210px}
-header{background:radial-gradient(#0003 22%,transparent 24%) 0 0/14px 14px,linear-gradient(105deg,#d9161f 58%,#a80d15 58.2%);color:#fff;padding:22px 0 0;border-bottom:6px solid #111}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px;align-items:end}
-#bug{width:100%;display:block}
-h1 span{display:block}h1 em{display:inline-block;font:400 clamp(27px,5.2vw,54px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em;color:#111;background:#ffdf00;padding:.16em .4em .1em;margin:.2em 0 .1em;border:4px solid #111;box-shadow:6px 6px 0 #111;transform:rotate(-2deg)}
-@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:0}#bug{width:min(66%,260px);margin:-6px 0 0 auto}}
 .in{max-width:1240px;margin:auto;padding-inline:16px}
-h1,h2,.lab{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(42px,7.4vw,76px);text-shadow:4px 4px 0 #111}h1 em{text-shadow:none}h2{font-size:26px;margin:28px 0 10px}
-header p{margin:6px 0 14px;max-width:60ch}
+h2,.lab{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}h2{font-size:26px;margin:28px 0 10px}
+header{background:radial-gradient(circle at 78% 45%,#0f6a70,#05343b 62%);color:#fff;padding:14px 0 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.art{display:block;width:100%;height:auto}.ti{font-family:Shrikhand,"Cooper Black",Georgia,serif}.tall{display:none}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;background:#04262b;padding-top:10px;box-shadow:0 0 0 100vmax #04262b;clip-path:inset(0 -100vmax)}
+.ft p{margin:0;padding-bottom:8px}.ft small{display:block;font-size:12px;opacity:.72}
+@media(max-width:640px){.wide{display:none}.tall{display:block;max-width:420px;margin:auto}}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:4px;padding:0 14px;background:var(--row);font-weight:700;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #0a84d6;outline-offset:2px}
 input{min-height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:0 12px;width:100%}
 nav{display:flex;gap:4px}
-nav button{background:#a80d15;color:#fff;border-radius:4px 4px 0 0}
+nav button{background:#0f6a70;color:#fff;border-radius:4px 4px 0 0}
 nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px}
 .bar .grow{flex:1 1 160px}
@@ -57,20 +56,26 @@ dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10p
 .dis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
 .dis>div{display:flex;gap:12px}.dis p{margin:4px 0 0;font-size:15px}
 </style></head><body>
-<header><div class="in"><div class="hero"><div><h1 id="h"><span>Ranking de Marvel</span> <em>de Los Cineorugas</em></h1><p id="sub">Toca un poster y elige su categoría, o arrástralo. Todo se guarda solo en este navegador.</p></div>
-<svg id="bug" viewBox="0 0 420 210" role="img" aria-label="Oruga con lentes 3D comiendo palomitas"><g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="205" cy="196" rx="190" ry="9" fill="#8f0a12" stroke="none"/>
-<path d="M48 178v16M66 178v16M112 168v26M130 168v26M178 174v20M196 174v20M242 168v26M260 168v26" fill="none"/>
-<circle cx="56" cy="150" r="35" fill="#19b5ea"/><circle cx="120" cy="134" r="40" fill="#ffdf00"/><circle cx="186" cy="142" r="41" fill="#19b5ea"/><circle cx="250" cy="130" r="43" fill="#ffdf00"/>
-<g fill="#111" stroke="none"><circle cx="56" cy="150" r="6"/><circle cx="56" cy="132" r="6"/><circle cx="73" cy="145" r="6"/><circle cx="67" cy="165" r="6"/><circle cx="45" cy="165" r="6"/><circle cx="39" cy="145" r="6"/>
-<circle cx="120" cy="134" r="7"/><circle cx="120" cy="113" r="7"/><circle cx="140" cy="128" r="7"/><circle cx="132" cy="151" r="7"/><circle cx="108" cy="151" r="7"/><circle cx="100" cy="128" r="7"/>
-<circle cx="186" cy="142" r="7"/><circle cx="186" cy="121" r="7"/><circle cx="206" cy="136" r="7"/><circle cx="198" cy="159" r="7"/><circle cx="174" cy="159" r="7"/><circle cx="166" cy="136" r="7"/></g>
-<path d="M290 40Q280 14 262 12M330 38Q338 12 356 10" fill="none"/><circle cx="260" cy="12" r="7" fill="#e3127e"/><circle cx="358" cy="10" r="7" fill="#e3127e"/>
-<circle cx="310" cy="90" r="57" fill="#ffdf00"/><path d="M284 118q26 26 52 0z" fill="#fff"/>
-<path d="M256 66h108v14q0 24-24 24h-8q-16 0-20-18h-4q-4 18-20 18h-8q-24 0-24-24z" fill="#fff"/><path d="M267 76h34q0 18-13 18h-8q-13 0-13-18z" fill="#19b5ea" stroke-width="4"/><path d="M319 76h34q0 18-13 18h-8q-13 0-13-18z" fill="#e3127e" stroke-width="4"/>
-<g fill="#fff8d8" stroke-width="4"><circle cx="352" cy="134" r="11"/><circle cx="370" cy="126" r="12"/><circle cx="389" cy="134" r="11"/></g>
-<path d="M338 140h66l-9 54h-48z" fill="#fff"/><path d="M355 143l4 48h10l-1-48zM383 143l-3 48h9l6-48z" fill="#d9161f" stroke="none"/></g></svg></div>
-<nav><button id="tabMine">Mi ranking</button><button id="tabGroup">Amigos</button><button id="tabView" hidden></button></nav></div></header>
+<header><div class="in"><h1 id="h" class="vh">Ranking de Marvel de Los Cineorugas</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="scene" viewBox="0 0 460 440" overflow="visible"><g stroke="#04262b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M178 330q18 60-14 112h136q-34-54-14-112z" fill="#fff3dc"/><path d="M250 330q-14 60 12 112h38q-34-54-14-112z" fill="#e3c9a0" stroke="none"/>
+<path d="M12 328Q22 248 230 248T448 328Q400 362 230 362T12 328z" fill="#e62429"/><path d="M30 334Q130 352 230 352t200-18" fill="none" stroke="#9d0f18" stroke-width="9"/>
+<g fill="#fff3dc" stroke="none"><ellipse cx="66" cy="312" rx="20" ry="11"/><ellipse cx="160" cy="322" rx="27" ry="13"/><ellipse cx="268" cy="318" rx="20" ry="10"/><ellipse cx="352" cy="324" rx="28" ry="12"/><ellipse cx="414" cy="308" rx="14" ry="8"/></g>
+<path d="M330 274v14M362 278v12M290 268v16" fill="none" stroke-width="9"/><circle cx="398" cy="268" r="18" fill="#27b3f2"/><path d="M388 259a14 14 0 0 1 14 -4" fill="none" stroke="#a9e6ff" stroke-width="5"/><circle cx="366" cy="256" r="26" fill="#1c8fe0"/><path d="M352 243a20 20 0 0 1 21 -6" fill="none" stroke="#a9e6ff" stroke-width="5"/><circle cx="326" cy="243" r="33" fill="#27b3f2"/><path d="M308 226a25 25 0 0 1 26 -7" fill="none" stroke="#a9e6ff" stroke-width="5"/><circle cx="280" cy="228" r="39" fill="#1c8fe0"/><path d="M259 208a29 29 0 0 1 31 -9" fill="none" stroke="#a9e6ff" stroke-width="5"/><circle cx="243" cy="188" r="38" fill="#27b3f2"/><path d="M222 169a28 28 0 0 1 30 -8" fill="none" stroke="#a9e6ff" stroke-width="5"/><circle cx="232" cy="142" r="35" fill="#1c8fe0"/><path d="M213 124a26 26 0 0 1 28 -8" fill="none" stroke="#a9e6ff" stroke-width="5"/>
+<path d="M98 176C140 186 150 236 176 226S168 176 176 150" fill="none" stroke="#04262b" stroke-width="15"/><path d="M98 176C140 186 150 236 176 226S168 176 176 150" fill="none" stroke="#ff4f9a" stroke-width="6"/>
+<path d="M78 282q-34-14-28-48 6-26 34-34v-20h20v20q28 8 34 34 6 34-28 48z" fill="#0f7c86"/><path d="M56 240q38 12 76 0 2 24-24 36H80q-24-12-24-36z" fill="#ffcf1f" stroke="none"/><path d="M68 218q4-8 12-11" fill="none" stroke="#c9f7f3" stroke-width="5"/>
+<path d="M84 182v-62h20v62z" fill="#ffcf1f"/><path d="M76 158h36M78 136h32" fill="none"/><path d="M66 98h56l-10 24H76z" fill="#e62429"/><path d="M70 96q8-15 18-6 8-14 18 0 10-6 14 6z" fill="#ff8a1f"/>
+<path d="M214 72Q206 28 178 26M250 72q4-46 34-48" fill="none"/><circle cx="176" cy="26" r="8" fill="#ff4f9a"/><circle cx="286" cy="24" r="8" fill="#ff4f9a"/>
+<circle cx="230" cy="96" r="50" fill="#27b3f2"/><path d="M252 62q18 14 18 38" fill="none" stroke="#a9e6ff" stroke-width="5"/>
+<path d="M174 74l100-8 2 14-20 6q-2 22-22 23-18 0-22-17h-4q-2 18-18 18-16-1-16-22z" fill="#fff"/><path d="M180 84l24-2q-1 20-12 20-11-1-12-18z" fill="#19d3ff" stroke-width="4"/><path d="M216 82l32-3q-2 21-15 22-15 0-17-19z" fill="#ff2d55" stroke-width="4"/>
+<ellipse cx="184" cy="122" rx="7" ry="8" fill="#04262b"/><path d="M200 126q14 8 30-6" fill="none"/>
+<path d="M226 168Q200 182 180 152" fill="none" stroke-width="19"/><path d="M226 168Q200 182 180 152" fill="none" stroke="#27b3f2" stroke-width="8"/><path d="M178 154l6-28" fill="none" stroke-width="13"/><path d="M178 154l6-28" fill="none" stroke="#ffcf1f" stroke-width="5"/></g></symbol></svg>
+<svg class="art wide" viewBox="0 0 1240 440" aria-hidden="true"><g fill="#1a8f93" transform="translate(9 11)"><ellipse cx="120" cy="190" rx="118" ry="105"/><ellipse cx="230" cy="110" rx="130" ry="92"/><ellipse cx="390" cy="95" rx="150" ry="85"/><ellipse cx="560" cy="120" rx="140" ry="95"/><ellipse cx="660" cy="205" rx="110" ry="98"/><ellipse cx="540" cy="290" rx="150" ry="92"/><ellipse cx="370" cy="305" rx="160" ry="88"/><ellipse cx="210" cy="285" rx="140" ry="90"/><ellipse cx="380" cy="200" rx="300" ry="110"/><ellipse cx="782" cy="120" rx="32" ry="25"/><ellipse cx="838" cy="72" rx="24" ry="19"/><ellipse cx="890" cy="48" rx="17" ry="14"/><ellipse cx="930" cy="66" rx="12" ry="10"/><ellipse cx="948" cy="94" rx="8" ry="7"/></g><g fill="#fff3dc"><ellipse cx="120" cy="190" rx="118" ry="105"/><ellipse cx="230" cy="110" rx="130" ry="92"/><ellipse cx="390" cy="95" rx="150" ry="85"/><ellipse cx="560" cy="120" rx="140" ry="95"/><ellipse cx="660" cy="205" rx="110" ry="98"/><ellipse cx="540" cy="290" rx="150" ry="92"/><ellipse cx="370" cy="305" rx="160" ry="88"/><ellipse cx="210" cy="285" rx="140" ry="90"/><ellipse cx="380" cy="200" rx="300" ry="110"/><ellipse cx="782" cy="120" rx="32" ry="25"/><ellipse cx="838" cy="72" rx="24" ry="19"/><ellipse cx="890" cy="48" rx="17" ry="14"/><ellipse cx="930" cy="66" rx="12" ry="10"/><ellipse cx="948" cy="94" rx="8" ry="7"/></g><g transform="translate(1200 70) scale(1.1)"><circle r="20" fill="#fff3dc"/><g fill="#05343b"><circle r="3"/><circle cx="0" cy="-11" r="4.6"/><circle cx="10.5" cy="-3.4" r="4.6"/><circle cx="6.5" cy="9" r="4.6"/><circle cx="-6.5" cy="9" r="4.6"/><circle cx="-10.5" cy="-3.4" r="4.6"/></g></g><g transform="translate(36 60) scale(1.0)"><circle r="20" fill="#fff3dc"/><g fill="#05343b"><circle r="3"/><circle cx="0" cy="-11" r="4.6"/><circle cx="10.5" cy="-3.4" r="4.6"/><circle cx="6.5" cy="9" r="4.6"/><circle cx="-6.5" cy="9" r="4.6"/><circle cx="-10.5" cy="-3.4" r="4.6"/></g></g><g transform="translate(716 372) scale(0.9)"><circle r="20" fill="#fff3dc"/><g fill="#05343b"><circle r="3"/><circle cx="0" cy="-11" r="4.6"/><circle cx="10.5" cy="-3.4" r="4.6"/><circle cx="6.5" cy="9" r="4.6"/><circle cx="-6.5" cy="9" r="4.6"/><circle cx="-10.5" cy="-3.4" r="4.6"/></g></g><use href="#scene" x="780" y="0" width="460" height="440"/>
+<g class="ti"><text x="72" y="190" textLength="620" lengthAdjust="spacingAndGlyphs" font-size="82" fill="#d9161f">Ranking de Marvel</text><text x="72" y="290" textLength="620" lengthAdjust="spacingAndGlyphs" font-size="82" fill="#05343b">de Los Cineorugas</text></g></svg>
+<svg class="art tall" viewBox="0 0 400 604" aria-hidden="true"><g fill="#1a8f93" transform="translate(6 8)"><ellipse cx="80" cy="150" rx="74" ry="80"/><ellipse cx="140" cy="80" rx="92" ry="66"/><ellipse cx="260" cy="78" rx="96" ry="66"/><ellipse cx="326" cy="150" rx="68" ry="84"/><ellipse cx="262" cy="232" rx="92" ry="68"/><ellipse cx="134" cy="232" rx="92" ry="66"/><ellipse cx="200" cy="155" rx="150" ry="95"/><ellipse cx="142" cy="318" rx="20" ry="15"/><ellipse cx="126" cy="346" rx="14" ry="11"/><ellipse cx="134" cy="370" rx="10" ry="8"/><ellipse cx="148" cy="387" rx="6" ry="5"/></g><g fill="#fff3dc"><ellipse cx="80" cy="150" rx="74" ry="80"/><ellipse cx="140" cy="80" rx="92" ry="66"/><ellipse cx="260" cy="78" rx="96" ry="66"/><ellipse cx="326" cy="150" rx="68" ry="84"/><ellipse cx="262" cy="232" rx="92" ry="68"/><ellipse cx="134" cy="232" rx="92" ry="66"/><ellipse cx="200" cy="155" rx="150" ry="95"/><ellipse cx="142" cy="318" rx="20" ry="15"/><ellipse cx="126" cy="346" rx="14" ry="11"/><ellipse cx="134" cy="370" rx="10" ry="8"/><ellipse cx="148" cy="387" rx="6" ry="5"/></g><g transform="translate(368 34) scale(0.8)"><circle r="20" fill="#fff3dc"/><g fill="#05343b"><circle r="3"/><circle cx="0" cy="-11" r="4.6"/><circle cx="10.5" cy="-3.4" r="4.6"/><circle cx="6.5" cy="9" r="4.6"/><circle cx="-6.5" cy="9" r="4.6"/><circle cx="-10.5" cy="-3.4" r="4.6"/></g></g><g transform="translate(30 330) scale(0.9)"><circle r="20" fill="#fff3dc"/><g fill="#05343b"><circle r="3"/><circle cx="0" cy="-11" r="4.6"/><circle cx="10.5" cy="-3.4" r="4.6"/><circle cx="6.5" cy="9" r="4.6"/><circle cx="-6.5" cy="9" r="4.6"/><circle cx="-10.5" cy="-3.4" r="4.6"/></g></g><g transform="translate(352 318) scale(0.6)"><circle r="20" fill="#fff3dc"/><g fill="#05343b"><circle r="3"/><circle cx="0" cy="-11" r="4.6"/><circle cx="10.5" cy="-3.4" r="4.6"/><circle cx="6.5" cy="9" r="4.6"/><circle cx="-6.5" cy="9" r="4.6"/><circle cx="-10.5" cy="-3.4" r="4.6"/></g></g><use href="#scene" x="10" y="293" width="387" height="370"/>
+<g class="ti"><text x="46" y="118" textLength="308" lengthAdjust="spacingAndGlyphs" font-size="58" fill="#d9161f">Ranking de</text><text x="38" y="182" textLength="324" lengthAdjust="spacingAndGlyphs" font-size="50" fill="#d9161f">Marvel de Los</text><text x="46" y="250" textLength="308" lengthAdjust="spacingAndGlyphs" font-size="58" fill="#05343b">Cineorugas</text></g></svg>
+<div class="ft"><p id="sub">Toca un poster y elige su categoría, o arrástralo.<small>Todo se guarda solo en este navegador.</small></p>
+<nav><button id="tabMine">Mi ranking</button><button id="tabGroup">Amigos</button><button id="tabView" hidden></button></nav></div></div></header>
 <main class="in">
 <section id="mine">
 <div class="bar"><input id="name" class="grow" maxlength="24" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off"><button id="share" class="go">Copiar mi link</button><button id="pic">Compártelo en imagen</button><button id="undo">Deshacer</button><button id="reset">Vaciar</button></div>
@@ -93,7 +98,7 @@ dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10p
 <script src="catalog.js"></script>
 <script>{
 const URL_BASE='https://claude.ai/artifact/PKGaA9YfHyJLYqKt8DwQAp';
-const T=['Élite','Good','Mid','Bad','Trash'],G={u:'Películas UCM',d:'Series UCM',x:'X-Men y Fox',s:'Spider-Man y Sony',o:'Otras películas',t:'Otras series'};
+const T=['Top','Buena','Maso','Mala','Mierda'],G={u:'Películas UCM',d:'Series UCM',x:'X-Men y Fox',s:'Spider-Man y Sony',o:'Otras películas',t:'Otras series'};
 const $=i=>document.getElementById(i),by=Object.fromEntries(CATALOG.map(c=>[c.id,c])),KEY='marvel-tier-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let S={name:'',t:[[],[],[],[],[]],no:[],friends:[],f:Object.keys(G)},sel=null,tab='mine',viewed=null,past=[];
@@ -167,7 +172,7 @@ async function picture(){const W=1200,L=170,w=94,h=141,g=6,per=Math.floor((W-L-g
  const load=id=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`p/${id}.jpg`});
  const im=Object.fromEntries(await Promise.all(S.t.flat().map(async id=>[id,await load(id)])));await document.fonts.ready;
  const paint=pics=>{const c=document.createElement('canvas');c.width=W;c.height=110+rows.reduce((a,b)=>a+b+6,0);const x=c.getContext('2d');
-  x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#d9161f';x.fillRect(0,0,W,104);x.fillStyle='#fff';x.font='52px Anton,Impact';x.textBaseline='middle';x.fillText('Ranking de Marvel de Los Cineorugas'+(S.name?' · '+S.name:''),24,54,W-48);
+  x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#05343b';x.fillRect(0,0,W,104);x.fillStyle='#fff3dc';x.font='46px Shrikhand,Georgia';x.textBaseline='middle';x.fillText('Ranking de Marvel de Los Cineorugas'+(S.name?' · '+S.name:''),24,54,W-48);
   let y=110;S.t.forEach((l,i)=>{x.fillStyle='#efefef';x.fillRect(0,y,W,rows[i]);x.fillStyle=['#ffdf00','#19b5ea','#c9c9c9','#e3127e','#111'][i];x.fillRect(0,y,L,rows[i]);x.fillStyle=i>2?'#fff':'#111';x.textAlign='center';x.font='42px Anton,Impact';x.fillText(T[i],L/2,y+rows[i]/2);
    l.forEach((id,k)=>{const X=L+g+k%per*(w+g),Y=y+g+Math.floor(k/per)*(h+g);x.fillStyle='#3a3a3a';x.fillRect(X,Y,w,h);const p=pics&&im[id];
     if(p){const s=Math.max(w/p.width,h/p.height),a=w/s,b=h/s;x.drawImage(p,(p.width-a)/2,(p.height-b)/2,a,b,X,Y,w,h)}
