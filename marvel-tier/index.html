@@ -54,7 +54,7 @@ nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .mute{color:var(--mute)}
 #msg{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:4px;z-index:20;font-weight:700;width:max-content;max-width:92vw}
 dialog{border:0;border-radius:6px;background:var(--bg);color:var(--ink);padding:18px;width:min(720px,94vw);max-height:90vh}
-.sug{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--row);padding:10px 12px;border-radius:4px;margin-top:10px}.sug p{margin:0;flex:1 1 200px;font-size:15px;line-height:1.3}
+.sug{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--row);padding:10px 12px;border-radius:4px;margin:10px 0}.sug p{margin:0;flex:1 1 200px;font-size:15px;line-height:1.3}
 dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10px 0}
 .fr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--row)}.fr b{flex:1;overflow-wrap:anywhere}
 .dis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
@@ -171,7 +171,7 @@ async function picture(){const W=1200,L=170,w=94,h=141,g=6,per=Math.floor((W-L-g
     else{x.fillStyle='#fff';x.font='700 14px Barlow,sans-serif';const ln=[''];for(const o of by[id].title.split(' ')){const z=(ln.at(-1)+' '+o).trim();x.measureText(z).width>w-8&&ln.at(-1)?ln.push(o):ln[ln.length-1]=z}ln.forEach((s,j)=>x.fillText(s,X+w/2,Y+h/2+(j-(ln.length-1)/2)*17,w-6))}});
    x.textAlign='left';y+=rows[i]+6});return c.toDataURL('image/jpeg',.88)};
  let u;try{u=paint(true)}catch{u=paint(false)}
- modal('<b>Tu ranking en imagen</b><p class="mute" style="margin:4px 0">Mantén presionada la imagen, o haz clic derecho, para guardarla.</p><div class="sug"><p><b>Manda también tu link</b><br>Así tus amigos ven tu ranking y lo comparan con el suyo.</p><button id="share2" class="go">Copiar mi link</button><input id="lk2" readonly hidden aria-label="Tu link"></div><img id="shot" alt="Mi ranking de Marvel de Los Cineorugas">');$('shot').src=u}
+ modal('<b>Tu ranking en imagen</b><p class="mute" style="margin:4px 0">Mantén presionada la imagen, o haz clic derecho, para guardarla.</p><img id="shot" alt="Mi ranking de Marvel de Los Cineorugas"><div class="sug"><p><b>Manda también tu link</b><br>Así tus amigos ven tu ranking y lo comparan con el suyo.</p><button id="share2" class="go">Copiar mi link</button><input id="lk2" readonly hidden aria-label="Tu link"></div>');$('shot').src=u}
 
 addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.id){sel=sel===d.id?null:d.id;draw()}
