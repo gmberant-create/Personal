@@ -81,11 +81,12 @@ dialog::backdrop{background:#000b}dialog img{width:100%;display:block;margin:10p
 <dialog id="dlg"><div id="dbody"></div><button id="dx">Cerrar</button></dialog>
 <script src="catalog.js"></script>
 <script>{
-const T=['Top','Chida','Maso','Mala','Mierda'],G={u:'DCU',e:'DCEU',b:'Batman y Superman',o:'Otras películas',v:'Arrowverse',t:'Otras series'};
+const T=['Top','Chida','Maso','Mala','Mierda'],G={u:'DCU',e:'DCEU',b:'Batman',s:'Superman',j:'Joker',o:'Otras películas',v:'Arrowverse',t:'Otras series'};
 const $=i=>document.getElementById(i),by=Object.fromEntries(CATALOG.map(c=>[c.id,c])),KEY='dc-tier-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let S={name:'',t:[[],[],[],[],[]],no:[],friends:[],f:Object.keys(G)},sel=null,tab='mine',viewed=null,past=[];
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.t)S={...S,...o}}catch{}
+if(S.g!==Object.keys(G).join('')){S.f=Object.keys(G);S.g=S.f.join('')} // si cambian los grupos, se muestran todos
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 
 // Solo para abrir links compartidos antes de quitar esa función. Código en base 62 de una secuencia; 0 = pasar a la categoría siguiente, k = k-ésimo título restante.

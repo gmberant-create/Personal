@@ -1,5 +1,5 @@
 // id|título|año|grupo. El ORDEN define los códigos compartidos: agrega títulos solo al final, nunca reordenes ni borres.
-// Grupos: u = DCU, e = DCEU, b = Batman y Superman, o = otras películas, v = Arrowverse, t = otras series. Solo live action
+// Grupos: u = DCU, e = DCEU, b = Batman, s = Superman, j = Joker, o = otras películas, v = Arrowverse, t = otras series. Solo live action
 const CATALOG = `peacemaker|Peacemaker|2022|u
 superman-2025|Superman|2025|u
 supergirl-2026|Supergirl|2026|u
@@ -22,21 +22,21 @@ the-flash|The Flash|2023|e
 blue-beetle|Blue Beetle|2023|e
 aquaman-2|Aquaman and the Lost Kingdom|2023|e
 batman-66|Batman|1966|b
-superman-78|Superman|1978|b
-superman-2|Superman II|1980|b
-superman-3|Superman III|1983|b
-superman-4|Superman IV: The Quest for Peace|1987|b
+superman-78|Superman|1978|s
+superman-2|Superman II|1980|s
+superman-3|Superman III|1983|s
+superman-4|Superman IV: The Quest for Peace|1987|s
 batman-89|Batman|1989|b
 batman-returns|Batman Returns|1992|b
 batman-forever|Batman Forever|1995|b
 batman-robin|Batman & Robin|1997|b
 batman-begins|Batman Begins|2005|b
-superman-returns|Superman Returns|2006|b
+superman-returns|Superman Returns|2006|s
 dark-knight|The Dark Knight|2008|b
 dark-knight-rises|The Dark Knight Rises|2012|b
-joker|Joker|2019|b
+joker|Joker|2019|j
 the-batman|The Batman|2022|b
-joker-2|Joker: Folie à Deux|2024|b
+joker-2|Joker: Folie à Deux|2024|j
 swamp-thing-82|Swamp Thing|1982|o
 supergirl-84|Supergirl|1984|o
 swamp-thing-2|The Return of Swamp Thing|1989|o
