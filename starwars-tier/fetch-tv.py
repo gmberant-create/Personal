@@ -1,4 +1,6 @@
-"""Baja posters de series desde su ficha de TMDB. Solo guarda si el título coincide y se detiene al primer rechazo. Uso: python3 fetch-tv.py id=numero=palabras ..."""
+"""Baja posters de series desde su ficha de TMDB. Solo guarda si el título coincide y se detiene al primer rechazo. Uso: python3 fetch-tv.py id=numero=palabras ...
+Números usados: clone-wars 4194, boba-fett 115036, obi-wan 92830, bad-batch 105971, rebels 60554, resistance 79093, visions 114478, tales-jedi 203085,
+maul 289219, tales-empire 251091, tales-underworld 288055, ewoks-tv 3478, droids 25, young-jedi 202998, forces-destiny 71412"""
 import html, io, pathlib, re, subprocess, sys, time
 from PIL import Image
 D = pathlib.Path(__file__).parent
